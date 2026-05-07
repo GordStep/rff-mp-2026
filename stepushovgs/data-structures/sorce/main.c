@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "linked_list.h"
+#include "linked_list/linked_list.h"
 
 #define NAME_BUFF_SIZE 50
 #define PHONE_BUFF_SIZE 12+1 // +1 for end symbol	

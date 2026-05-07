@@ -1,8 +1,26 @@
+#include <malloc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "linked_list.h"
+
+/*
+Связный список (LinkedListPhoneBook)
+
+Узел представляется словарём: `{'name': 'Имя', 'phone': '123', 'next': None}.`
+
+Функции:
+
+def ll_insert(head, name, phone) — проходит до конца (или сразу добавляет в конец) и возвращает новую голову (если вставка в начало) или изменяет список по ссылке. Удобнее возвращать новую голову, если вставка может быть в начало.
+
+def ll_find(head, name) — ищет узел, возвращает телефон или None.
+
+def ll_delete(head, name) — удаляет узел, возвращает новую голову.
+
+def ll_list_all(head) — собирает все записи в список и сортирует (сортировка вынесена отдельно).
+*/
+
 
 int getListNodeLength(Node* HEAD)
 {
@@ -82,20 +100,27 @@ void printAllNodes(Node* head)
 
 Node* deleteNode(Node* HEAD, char target_name[NAME_BUFF_SIZE])
 {
-	Node* privious = HEAD;
-	Node* current = HEAD->next;
+	Node* previous = NULL;
+	Node* current = HEAD;
 
-	while (current != NULL)
+	if (current != NULL && strcmp(target_name, current->name_) == 0)
 	{
-		if (strcmp(target_name, current->name_) == 0)
-		{
-			privious->next = current->next;
-			break;
-		}
+		HEAD = current->next;
+		free(current);
 
-		privious = current;
+		return HEAD;
+	}
+
+	while (current != NULL && strcmp(target_name, current->name_) == 0)
+	{
+		previous = current;
 		current = current->next;
 	}
+
+	if (current == NULL) return HEAD;
+
+	previous->next = current->next;
+	free(current);
 
 	return HEAD;
 }
