@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	bst "source/pkg/bin_search_tree"
+	ds "source/pkg/data_struct"
 )
 
 const (
@@ -29,7 +31,7 @@ func isInArr(arr []int, length int, target int) bool {
 func main() {
 	fmt.Println("hello world!")
 
-	var head *BinSearchTree = nil
+	var head *bst.BinSearchTree = nil
 
 	arr := make([]int, countNumbers)
 
@@ -48,7 +50,9 @@ func main() {
 		nameStr := fmt.Sprintf("name_%02d", temp)
 		phoneStr := fmt.Sprintf("phone_%02d", temp)
 
-		head = head.Insert(nameStr, phoneStr)
+		data := ds.NewData(nameStr, phoneStr)
+
+		head = head.Insert(*data)
 		fmt.Printf("%d ", arr[i])
 	}
 
@@ -72,7 +76,7 @@ func main() {
 
 	head = head.Delete(tarName)
 
-	fmt.Printf("\nКоличество узлов после удаления: %d\n", countNodes(head))
+	fmt.Printf("\nКоличество узлов после удаления: %d\n", head.Len())
 
 	fmt.Printf("Поиск '%s' после удаления: ", tarName)
 	if found, ok := head.Search(tarName); ok {
@@ -83,11 +87,4 @@ func main() {
 
 	fmt.Println("\ninorder traversal after delete:")
 	head.BstInorderTraversal()
-}
-
-func countNodes(root *BinSearchTree) int {
-	if root == nil {
-		return 0
-	}
-	return 1 + countNodes(root.left) + countNodes(root.right)
 }

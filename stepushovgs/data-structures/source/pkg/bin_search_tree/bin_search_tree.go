@@ -1,21 +1,20 @@
-package main
+package bin_search_tree
 
 import (
 	"fmt"
+	ds "source/pkg/data_struct"
 )
 
 type BinSearchTree struct {
-	name  string
-	phone string
+	data ds.MyData
 
 	left  *BinSearchTree
 	right *BinSearchTree
 }
 
-func NewBinSearchTree(name, phone string) *BinSearchTree {
+func NewBinSearchTree(data ds.MyData) *BinSearchTree {
 	return &BinSearchTree{
-		name:  name,
-		phone: phone,
+		data:  data,
 		left:  nil,
 		right: nil,
 	}
@@ -42,14 +41,14 @@ func (bst *BinSearchTree) Maximum() *BinSearchTree {
 }
 
 func (node *BinSearchTree) PrintNode() {
-	fmt.Printf("Имя: %s, Телефон: %s", node.name, node.phone)
+	fmt.Print(node.data.ToString())
 }
 
 func (node *BinSearchTree) ToString() string {
 	if node == nil {
 		return "nil"
 	}
-	return fmt.Sprintf("Имя: %s, Телефон: %s", node.name, node.phone)
+	return node.data.ToString()
 }
 
 func (bst *BinSearchTree) BstInorderTraversal() {
@@ -93,10 +92,10 @@ func (node *BinSearchTree) search(targetName string) (*BinSearchTree, bool) {
 	if node == nil {
 		return nil, false
 	}
-	if node.name == targetName {
+	if node.data.Name == targetName {
 		return node, true
 	}
-	if targetName < node.name {
+	if targetName < node.data.Name {
 		return node.left.search(targetName)
 	}
 	return node.right.search(targetName)
@@ -117,15 +116,15 @@ func (node *BinSearchTree) search(targetName string) (*BinSearchTree, bool) {
 // 	return targetNode.ToString(), ok
 // }
 
-func (node *BinSearchTree) Insert(name, phone string) *BinSearchTree {
+func (node *BinSearchTree) Insert(data ds.MyData) *BinSearchTree {
 	if node == nil {
-		return NewBinSearchTree(name, phone)
-	} else if name < node.name {
-		node.left = node.left.Insert(name, phone)
-	} else if name > node.name {
-		node.right = node.right.Insert(name, phone)
+		return NewBinSearchTree(data)
+	} else if data.Name < node.data.Name {
+		node.left = node.left.Insert(data)
+	} else if data.Name > node.data.Name {
+		node.right = node.right.Insert(data)
 	} else {
-		node.phone = phone // Заменяем существующее значение
+		node.data.Phone = data.Phone // Заменяем существующее значение
 	}
 	return node
 }
@@ -159,18 +158,18 @@ func (root *BinSearchTree) Delete(targetName string) *BinSearchTree {
 		return nil
 	}
 
-	if targetName < root.name {
+	if targetName < root.data.Name {
 		root.left = root.left.Delete(targetName)
-	} else if targetName > root.name {
+	} else if targetName > root.data.Name {
 		root.right = root.right.Delete(targetName)
 	} else if root.left != nil && root.right != nil {
 		temp := root.right.Minimum()
-		root.name = root.right.Minimum().name
-		root.phone = root.right.Minimum().phone
+		root.data.Name = root.right.Minimum().data.Name
+		root.data.Phone = root.right.Minimum().data.Phone
 
 		// strcpy(root->name, bst_minimum(root->right)->name);
 		// strcpy(root->phone, bst_minimum(root->right)->phone);
-		root.right = root.right.Delete(temp.name)
+		root.right = root.right.Delete(temp.data.Name)
 	} else {
 		if root.left != nil {
 			return root.left

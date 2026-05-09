@@ -1,7 +1,8 @@
-package main
+package linked_list
 
 import (
 	"fmt"
+	ds "source/pkg/data_struct"
 )
 
 /*
@@ -21,22 +22,20 @@ def ll_list_all(head) — собирает все записи в список �
 */
 
 type LinkedList struct {
-	name  string
-	phone string
+	data ds.MyData
 
 	next *LinkedList
 }
 
-func NewLinkedList(name, phone string) *LinkedList {
+func NewLinkedList(data ds.MyData) *LinkedList {
 	return &LinkedList{
-		name:  name,
-		phone: phone,
-		next:  nil,
+		data: data,
+		next: nil,
 	}
 }
 
 func (ll *LinkedList) ToString() string {
-	return fmt.Sprintf("Имя: %s, Телефон: %s", ll.name, ll.phone)
+	return ll.data.ToString()
 }
 
 func (ll *LinkedList) Len() int {
@@ -55,8 +54,8 @@ func (ll *LinkedList) Len() int {
 	return len
 }
 
-func (ll *LinkedList) Insert(name, phone string) *LinkedList {
-	newNode := NewLinkedList(name, phone)
+func (ll *LinkedList) Insert(data ds.MyData) *LinkedList {
+	newNode := NewLinkedList(data)
 
 	if ll == nil {
 		return newNode
@@ -74,8 +73,8 @@ func (ll *LinkedList) Search(targetName string) (string, bool) {
 	current := ll
 
 	for current != nil {
-		if current.name == targetName {
-			return current.phone, true
+		if current.data.Name == targetName {
+			return current.data.Phone, true
 		}
 
 		current = current.next
@@ -99,7 +98,7 @@ func (ll *LinkedList) Delete(targetName string) (*LinkedList, bool) {
 	if ll == nil {
 		return nil, false
 	}
-	if ll.name == targetName {
+	if ll.data.Name == targetName {
 		return ll.next, true
 	}
 
@@ -107,7 +106,7 @@ func (ll *LinkedList) Delete(targetName string) (*LinkedList, bool) {
 	current := ll.next
 
 	for current != nil {
-		if current.name == targetName {
+		if current.data.Name == targetName {
 			prev.next = current.next
 		}
 		prev = current
@@ -117,17 +116,17 @@ func (ll *LinkedList) Delete(targetName string) (*LinkedList, bool) {
 	return ll, false
 }
 
-func (ll *LinkedList) listAll() []LinkedList {
+func (ll *LinkedList) listAll() []ds.MyData {
 	current := ll
 
-	listLL := make([]LinkedList, ll.Len())
+	listLL := make([]ds.MyData, ll.Len())
 	ind := 0
 	for current != nil {
-		listLL[ind] = *current
+		listLL[ind] = current.data
 		ind++
 		current = current.next
 	}
 
-	listLL = QSortElementsHT(listLL, 0, len(listLL)-1)
+	listLL = ds.QSort(listLL, 0, len(listLL)-1)
 	return listLL
 }

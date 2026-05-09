@@ -5,6 +5,9 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	ds "source/pkg/data_struct"
+	ll "source/pkg/linked_list"
+	// dg "source/pkg/gendata"
 )
 
 const countNumbers = 64
@@ -26,7 +29,7 @@ func pressEnterToContinue() {
 func main() {
 	fmt.Println("hello world!")
 
-	var head *LinkedList = nil
+	var head *ll.LinkedList = nil
 
 	arr := make([]int, countNumbers)
 
@@ -44,8 +47,9 @@ func main() {
 
 		nameStr := fmt.Sprintf("name_%02d", temp)
 		phoneStr := fmt.Sprintf("phone_%02d", temp)
+		data := ds.NewData(nameStr, phoneStr)
 
-		head = head.Insert(nameStr, phoneStr)
+		head = head.Insert(*data)
 		fmt.Printf("%d ", arr[i])
 		// pressEnterToContinue()
 	}

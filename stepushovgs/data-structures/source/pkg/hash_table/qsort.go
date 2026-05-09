@@ -1,6 +1,6 @@
-package main
+package hash_table
 
-func QSortElementsHT(arr []LinkedList, l, r int) []LinkedList {
+func QSortElementsHT(arr []elementHT, l, r int) []elementHT {
 	if l < r {
 		s := Partition_Hoa(arr, l, r)
 		arr = QSortElementsHT(arr, l, s)
@@ -9,7 +9,7 @@ func QSortElementsHT(arr []LinkedList, l, r int) []LinkedList {
 	return arr
 }
 
-func Partition_Hoa(arr []LinkedList, l, r int) int {
+func Partition_Hoa(arr []elementHT, l, r int) int {
 	p := arr[(l+r)/2].name
 	i := l - 1
 	j := r + 1
