@@ -1,4 +1,4 @@
-package binsearchtree
+package main
 
 import (
 	"fmt"
@@ -49,6 +49,7 @@ func (bst *BinSearchTree) BstInorderTraversal() {
 	if bst != nil {
 		bst.left.BstInorderTraversal()
 		bst.PrintNode()
+		fmt.Println()
 		bst.right.BstInorderTraversal()
 	}
 }
@@ -113,9 +114,9 @@ func (node *BinSearchTree) Insert(name, phone string) *BinSearchTree {
 	if node == nil {
 		return NewBinSearchTree(name, phone)
 	} else if name < node.name {
-		node.left.Insert(name, phone)
+		node.left = node.left.Insert(name, phone)
 	} else if name > node.name {
-		node.right.Insert(name, phone)
+		node.right = node.right.Insert(name, phone)
 	} else {
 		node.phone = phone // Заменяем существующее значение
 	}
@@ -124,6 +125,28 @@ func (node *BinSearchTree) Insert(name, phone string) *BinSearchTree {
 
 // Delete удаляет узел по имени.
 // Возвращает нового потомка для родительского узла.
+
+/*
+Node delete(root : Node, z : T):               // корень поддерева, удаляемый ключ
+  if root == null
+    return root
+  if z < root.key
+    root.left = delete(root.left, z)
+  else if z > root.key
+    root.right = delete(root.right, z)
+  else if root.left != null and root.right != null
+    root.key = minimum(root.right).key
+    root.right = delete(root.right, root.key)
+  else
+    if root.left != null
+      root = root.left
+    else if root.right != null
+      root = root.right
+    else
+      root = null
+  return root
+*/
+
 func (root *BinSearchTree) Delete(targetName string) *BinSearchTree {
 	if root == nil {
 		return nil
@@ -133,21 +156,21 @@ func (root *BinSearchTree) Delete(targetName string) *BinSearchTree {
 		root.left = root.left.Delete(targetName)
 	} else if targetName > root.name {
 		root.right = root.right.Delete(targetName)
-	} else {
-		if root.left != nil && root.right != nil {
-			temp := root.right.Minimum()
-			root.name = root.right.Minimum().name
-			root.phone = root.right.Minimum().phone
-			// strcpy(root->name, bst_minimum(root->right)->name);
-			// strcpy(root->phone, bst_minimum(root->right)->phone);
+	} else if root.left != nil && root.right != nil {
+		temp := root.right.Minimum()
+		root.name = root.right.Minimum().name
+		root.phone = root.right.Minimum().phone
 
-			root.right = root.right.Delete(temp.name)
+		// strcpy(root->name, bst_minimum(root->right)->name);
+		// strcpy(root->phone, bst_minimum(root->right)->phone);
+		root.right = root.right.Delete(temp.name)
+	} else {
+		if root.left != nil {
+			return root.left
+		} else if root.right != nil {
+			return root.right
 		} else {
-			if root.left != nil {
-				root = root.left
-			} else {
-				root = root.right
-			}
+			return nil
 		}
 	}
 	return root
