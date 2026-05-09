@@ -21,6 +21,13 @@ func NewBinSearchTree(name, phone string) *BinSearchTree {
 	}
 }
 
+func (bst *BinSearchTree) Len() int {
+	if bst == nil {
+		return 0
+	}
+	return 1 + bst.left.Len() + bst.right.Len()
+}
+
 func (bst *BinSearchTree) Minimum() *BinSearchTree {
 	if bst.left == nil {
 		return bst

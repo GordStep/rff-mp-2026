@@ -1,13 +1,20 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"math/rand"
+	"os"
 )
 
 const (
 	countNumbers = 64
 )
+
+func pressEnterToContinue() {
+	fmt.Print("Нажмите Enter для продолжения...")
+	bufio.NewReader(os.Stdin).ReadBytes('\n')
+}
 
 // isInArr проверяет, содержится ли target в срезе arr[:len]
 func isInArr(arr []int, length int, target int) bool {
@@ -45,7 +52,9 @@ func main() {
 		fmt.Printf("%d ", arr[i])
 	}
 
-	fmt.Printf("\n\nКоличество узлов: %d\n", countNodes(head))
+	fmt.Printf("\n\nКоличество узлов: %d\n", head.Len())
+
+	pressEnterToContinue()
 
 	fmt.Println("\ninorder traversal:")
 	head.BstInorderTraversal()
