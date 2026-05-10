@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
-	bst "source/pkg/bin_search_tree"
 	ds "source/pkg/data_struct"
+	bst "source/pkg/structures/bin_search_tree"
 )
 
 const (

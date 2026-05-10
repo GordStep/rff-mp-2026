@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	ds "source/pkg/data_struct"
 )
 
 // HashTable - хеш-таблица с цепочками
@@ -19,9 +20,8 @@ type bucket struct {
 }
 
 type elementHT struct {
-	name  string
-	phone string
-	next  *elementHT
+	data ds.MyData
+	next *elementHT
 }
 
 // NewHashTable - создает новую хеш-таблицу
@@ -58,21 +58,21 @@ func (ht *HashTable) GetIndex(name string) int {
 // 	return hash % ht.capacity
 // }
 
-func (h *HashTable) Put(name string, phone string) {
+func (h *HashTable) Insert(new ds.MyData) {
 
 	if h.size >= int(float64(h.capacity)*h.loadFactor) {
 		h.resize()
 	}
 
-	ind := h.GetIndex(name)
+	ind := h.GetIndex(new.Name)
 
 	buck := h.buckets[ind]
 
 	current := buck.head
 
 	for current != nil {
-		if current.name == name {
-			current.phone = phone
+		if current.data.Name == new.Name {
+			current.data.Phone = new.Phone
 			return
 		}
 
@@ -80,9 +80,8 @@ func (h *HashTable) Put(name string, phone string) {
 	}
 
 	newHead := &elementHT{
-		name:  name,
-		phone: phone,
-		next:  buck.head,
+		data: new,
+		next: buck.head,
 	}
 
 	buck.head = newHead
@@ -97,8 +96,8 @@ func (h *HashTable) Get(name string) (phone string, status bool) {
 	current := buck.head
 
 	for current != nil {
-		if current.name == name {
-			return current.phone, true
+		if current.data.Name == name {
+			return current.data.Phone, true
 		}
 
 		current = current.next
@@ -127,7 +126,7 @@ func (ht *HashTable) resize() {
 	for _, b := range ht.buckets {
 		current := b.head
 		for current != nil {
-			newHT.Put(current.name, current.phone)
+			newHT.Insert(current.data)
 			current = current.next
 		}
 	}
@@ -145,7 +144,7 @@ func (ht *HashTable) Remove(name string) bool {
 		return false
 	}
 
-	if buck.head.name == name {
+	if buck.head.data.Name == name {
 		buck.head = buck.head.next
 		ht.size--
 		return true
@@ -155,7 +154,7 @@ func (ht *HashTable) Remove(name string) bool {
 	current := buck.head.next
 
 	for current != nil {
-		if current.name == name {
+		if current.data.Name == name {
 			prev.next = current.next
 			ht.size--
 			return true
@@ -177,7 +176,7 @@ func (elem *elementHT) ToString() string {
 		return "nil"
 	}
 
-	return fmt.Sprintf("Имя: %s, Телефон: %s", elem.name, elem.phone)
+	return elem.ToString()
 }
 
 func (ht *HashTable) Print() {
@@ -195,8 +194,8 @@ func (ht *HashTable) Print() {
 	}
 }
 
-func (ht *HashTable) listAll() []elementHT {
-	data := make([]elementHT, ht.size)
+func (ht *HashTable) listAll() []ds.MyData {
+	data := make([]ds.MyData, ht.size)
 
 	index := 0
 
@@ -205,10 +204,7 @@ func (ht *HashTable) listAll() []elementHT {
 		current := buck.head
 
 		for current != nil {
-			data[index] = elementHT{
-				name:  current.name,
-				phone: current.phone,
-			}
+			data[index] = current.data
 			index++
 			// fmt.Println(current.name, current.phone)
 			current = current.next
@@ -218,11 +214,11 @@ func (ht *HashTable) listAll() []elementHT {
 	return data
 }
 
-func (ht *HashTable) ListAll() []elementHT {
+func (ht *HashTable) ListAll() []ds.MyData {
 	// fmt.Printf("Size: %d, Capacity: %d\n", ht.size, ht.capacity)
 	data := ht.listAll()
 
-	data = QSortElementsHT(data, 0, len(data)-1)
+	data = ds.QSort(data, 0, len(data)-1)
 
 	// for i, el := range data {
 	// 	fmt.Printf("[%d]: \"%s\", %d\n", i, el.name, el.phone)

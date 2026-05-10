@@ -130,3 +130,21 @@ func (ll *LinkedList) listAll() []ds.MyData {
 	listLL = ds.QSort(listLL, 0, len(listLL)-1)
 	return listLL
 }
+
+func (ll *LinkedList) GetByInd(ind int) (ds.MyData, bool) {
+	if ind >= ll.Len() {
+		return ds.MyData{}, false
+	}
+
+	index := 0
+	current := ll
+	for current != nil {
+		if index == ind {
+			return current.data, true
+		}
+		current = current.next
+		index++
+	}
+
+	return ds.MyData{}, false
+}

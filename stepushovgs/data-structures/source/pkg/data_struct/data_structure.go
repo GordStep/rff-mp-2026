@@ -17,3 +17,9 @@ func NewData(name, phone string) *MyData {
 func (d *MyData) ToString() string {
 	return fmt.Sprintf("Имя: %s, Телефон: %s", d.Name, d.Phone)
 }
+
+func PrintList(list []MyData) {
+	for _, el := range list {
+		fmt.Printf("%s\n", el.ToString())
+	}
+}

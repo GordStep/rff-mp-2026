@@ -1,4 +1,4 @@
-package gendata
+package gen_data
 
 import (
 	"fmt"

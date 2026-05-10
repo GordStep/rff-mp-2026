@@ -5,7 +5,8 @@ import (
 
 	// hash_table "hash-table-task/hash-table"
 
-	ht "source/pkg/hash_table"
+	ds "source/pkg/data_struct"
+	ht "source/pkg/structures/hash_table"
 )
 
 /*
@@ -28,6 +29,9 @@ import (
 */
 
 func main() {
+	fmt.Println("hello world")
+	hashTable := ht.NewHashTable(8, 0.75)
+	hashTable.Insert(*ds.NewData("User_0", "Phone_0"))
 	// Чтение всего файла
 
 	// const filePath = "../data/onegin.txt"
@@ -52,20 +56,20 @@ func main() {
 	// 	fmt.Printf("Слово %d: %s\n", i+1, word)
 	// }
 
-	hashTable := ht.NewHashTable(8, 0.95)
+	// hashTable := ht.NewHashTable(8, 0.95)
 
-	for i, word := range words {
-		fmt.Printf("%d : %s\n", i, word)
-		hashTable.Put(word, 1)
-	}
+	// for i, word := range words {
+	// 	fmt.Printf("%d : %s\n", i, word)
+	// 	hashTable.Put(word, 1)
+	// }
 
-	fmt.Println("\nХеш таблица текста: ")
-	hashTable.Print()
+	// fmt.Println("\nХеш таблица текста: ")
+	// hashTable.Print()
 
-	// fmt.Println("Отсортированные ячейки таблицы: ")
-	// hashTable.PrintSort()
+	// // fmt.Println("Отсортированные ячейки таблицы: ")
+	// // hashTable.PrintSort()
 
-	fmt.Println("\nСамые часто встречающиеся слова: ")
+	// fmt.Println("\nСамые часто встречающиеся слова: ")
 
-	// hashTable.PrintMostPopularWords(10)
+	// // hashTable.PrintMostPopularWords(10)
 }
