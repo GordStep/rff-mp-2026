@@ -1,4 +1,4 @@
-package resulter
+package csvwriter
 
 import (
 	"encoding/csv"
@@ -17,9 +17,12 @@ type BenchmarkResult struct {
 func (b *BenchmarkResult) ToString() string {
 	return fmt.Sprintf("%s %s %s %f", b.Structure, b.Mode, b.Operation, b.Time)
 }
+func (b *BenchmarkResult) ToStrings() []string {
+	return []string{b.Structure, b.Mode, b.Operation, fmt.Sprintf("%d", b.Time)}
+}
 
 // AppendRaw дописывает произвольные строки в CSV
-func AppendRaw(rows [][]string) error {
+func AppendRaw(results []BenchmarkResult) error {
 
 	filename := filepath.Join("results", "benchmarks.csv")
 
@@ -31,6 +34,12 @@ func AppendRaw(rows [][]string) error {
 
 	writer := csv.NewWriter(file)
 	defer writer.Flush()
+
+	rows := make([][]string, len(results))
+
+	for i, res := range results {
+		rows[i] = res.ToStrings()
+	}
 
 	return writer.WriteAll(rows) // WriteAll пишет всё сразу
 }

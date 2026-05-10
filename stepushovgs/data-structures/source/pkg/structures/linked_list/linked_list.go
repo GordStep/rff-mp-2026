@@ -99,7 +99,9 @@ func (ll *LinkedList) Delete(targetName string) (*LinkedList, bool) {
 		return nil, false
 	}
 	if ll.data.Name == targetName {
-		return ll.next, true
+		ll.data = ll.next.data
+		ll.next = ll.next.next
+		return ll, true
 	}
 
 	prev := ll

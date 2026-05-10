@@ -11,13 +11,7 @@ import (
 	"time"
 )
 
-const (
-	countUsers           = 10000
-	countRepeat          = 5
-	countRandomSearch    = 10000
-	countNotExitstSearch = 10
-	countDeletes         = 50
-)
+
 
 func isInArr(arr []int, length int, target int) bool {
 	for i := 0; i < length; i++ {
