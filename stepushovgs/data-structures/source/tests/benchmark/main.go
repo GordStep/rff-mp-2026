@@ -38,6 +38,21 @@ type DataStructure interface {
 	Len() int
 }
 
+// Создатели структур
+type StructureFactory func() DataStructure
+
+func NewLinkedList() DataStructure {
+	return ll.NewLinkedList()
+}
+
+func NewHashTable() DataStructure {
+	return ht.NewHashTable(256, 0.75)
+}
+
+func NewBinSearchTree() DataStructure {
+	return bst.NewBinSearchTree()
+}
+
 func uniqueElements(data []ds.MyData) []ds.MyData {
 	res := make([]ds.MyData, 0, len(data))
 	isUnique := true
@@ -102,7 +117,7 @@ func testOneInsert(structure DataStructure, data []ds.MyData) float64 {
 	return time.Since(start).Seconds()
 }
 
-func TestInsert(structure DataStructure, data []ds.MyData, nameStruct, mode string) {
+func TestInsert(factory StructureFactory, data []ds.MyData, nameStruct, mode string) {
 	BenchRes := make([]csvwriter.BenchmarkResult, 0)
 
 	allTestTime := time.Now()
@@ -111,8 +126,8 @@ func TestInsert(structure DataStructure, data []ds.MyData, nameStruct, mode stri
 	// Тест Слчайной вставки
 
 	for i := 0; i < countRepeat; i++ {
+		head := factory()
 
-		head := structure
 		resTime := testOneInsert(head, data)
 
 		averageTime += resTime
@@ -122,6 +137,8 @@ func TestInsert(structure DataStructure, data []ds.MyData, nameStruct, mode stri
 			Operation: "Вставка",
 			Time:      resTime,
 		})
+		fmt.Printf("%s | Вставка | %s | Время: %f\n", nameStruct, mode, resTime)
+		// fmt.Println(BenchRes)
 	}
 
 	averageTime = time.Since(allTestTime).Seconds() / countRepeat
@@ -136,24 +153,27 @@ func TestInsert(structure DataStructure, data []ds.MyData, nameStruct, mode stri
 	csvwriter.AppendRaw(BenchRes)
 }
 
-func Test(nameStruct string, structure DataStructure, data TestData) {
+func Test(nameStruct string, factory StructureFactory, data TestData) {
+
 	// BenchRes := make([]csvwriter.BenchmarkResult, 0)
 
 	// allTestTime := time.Now()
-
-	TestInsert(structure, data.Items, nameStruct, "Случайный")
-	TestInsert(structure, data.ItemsSorted, nameStruct, "Отсортированный")
+	TestInsert(factory, data.Items, nameStruct, "Случайный")
+	TestInsert(factory, data.ItemsSorted, nameStruct, "Отсортированный")
 
 }
 
 func main() {
 	testData := GenerateTestData()
+	csvwriter.CreateEmptyCSV("results", "benchmarks.csv")
 
-	head_ll := &ll.LinkedList{}
-	var head_ht *ht.HashTable = nil
-	var head_bst *bst.BinSearchTree = nil
+	// head_ll := &ll.LinkedList{}
+	// head_ht := ht.NewHashTable(256, 0.75)
+	// head_bst := bst.NewBinSearchTree()
 
-	Test("Связный список", head_ll, testData)
-	Test("Хеш таблица", head_ht, testData)
-	Test("Бинарное дерево поиска", head_bst, testData)
+	fmt.Println("============= Начало тестов =============")
+
+	Test("Связный список", NewLinkedList, testData)
+	Test("Хеш таблица", NewHashTable, testData)
+	Test("Бинарное дерево поиска", NewBinSearchTree, testData)
 }
