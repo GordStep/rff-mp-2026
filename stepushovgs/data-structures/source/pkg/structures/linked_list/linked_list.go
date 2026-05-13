@@ -22,19 +22,26 @@ def ll_list_all(head) — собирает все записи в список �
 */
 
 type LinkedList struct {
-	data ds.MyData
-
-	next *LinkedList
+	head *LList
 }
 
-func NewLinkedList(data ds.MyData) *LinkedList {
-	return &LinkedList{
+type LList struct {
+	data ds.MyData
+
+	next *LList
+}
+
+func NewLinkedList(data ds.MyData) *LList {
+	return &LList{
 		data: data,
 		next: nil,
 	}
 }
 
-func (ll *LinkedList) ToString() string {
+func (ll *LList) ToString() string {
+	if ll == nil {
+		return "nil"
+	}
 	return ll.data.ToString()
 }
 
@@ -45,7 +52,7 @@ func (ll *LinkedList) Len() int {
 	}
 	len := 0
 
-	current := ll
+	current := ll.head
 	for current != nil {
 		len++
 		current = current.next
@@ -54,23 +61,23 @@ func (ll *LinkedList) Len() int {
 	return len
 }
 
-func (ll *LinkedList) Insert(data ds.MyData) *LinkedList {
+func (ll *LinkedList) Insert(data ds.MyData) {
 	newNode := NewLinkedList(data)
 
-	if ll == nil {
-		return newNode
+	if ll.head == nil {
+		ll.head = newNode
+		return
 	}
 
-	current := ll
+	current := ll.head
 	for current.next != nil {
 		current = current.next
 	}
 	current.next = newNode
-	return ll
 }
 
 func (ll *LinkedList) Search(targetName string) (string, bool) {
-	current := ll
+	current := ll.head
 
 	for current != nil {
 		if current.data.Name == targetName {
@@ -83,7 +90,7 @@ func (ll *LinkedList) Search(targetName string) (string, bool) {
 }
 
 func (ll *LinkedList) PrintAll() {
-	current := ll
+	current := ll.head
 	index := 0
 
 	for current != nil {
@@ -93,33 +100,33 @@ func (ll *LinkedList) PrintAll() {
 	}
 }
 
-func (ll *LinkedList) Delete(targetName string) (*LinkedList, bool) {
-
-	if ll == nil {
-		return nil, false
-	}
-	if ll.data.Name == targetName {
-		ll.data = ll.next.data
-		ll.next = ll.next.next
-		return ll, true
+func (ll *LinkedList) Delete(targetName string) bool {
+	if ll.head == nil {
+		return false
 	}
 
-	prev := ll
-	current := ll.next
+	// Особый случай: удаление головы списка
+	if ll.head.data.Name == targetName {
+		// Сдвигаем данные и указатель
+		*ll.head = *ll.head.next
+		return true
+	}
 
-	for current != nil {
-		if current.data.Name == targetName {
-			prev.next = current.next
+	// Стандартное удаление из середины/конца
+	current := ll.head
+	for current.next != nil {
+		if current.next.data.Name == targetName {
+			current.next = current.next.next
+			return true
 		}
-		prev = current
 		current = current.next
 	}
 
-	return ll, false
+	return false
 }
 
 func (ll *LinkedList) listAll() []ds.MyData {
-	current := ll
+	current := ll.head
 
 	listLL := make([]ds.MyData, ll.Len())
 	ind := 0
@@ -139,7 +146,7 @@ func (ll *LinkedList) GetByInd(ind int) (ds.MyData, bool) {
 	}
 
 	index := 0
-	current := ll
+	current := ll.head
 	for current != nil {
 		if index == ind {
 			return current.data, true

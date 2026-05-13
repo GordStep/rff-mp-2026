@@ -6,14 +6,18 @@ import (
 )
 
 type BinSearchTree struct {
-	data ds.MyData
-
-	left  *BinSearchTree
-	right *BinSearchTree
+	root *BSTree
 }
 
-func NewBinSearchTree(data ds.MyData) *BinSearchTree {
-	return &BinSearchTree{
+type BSTree struct {
+	data ds.MyData
+
+	left  *BSTree
+	right *BSTree
+}
+
+func NewBinSearchTree(data ds.MyData) *BSTree {
+	return &BSTree{
 		data:  data,
 		left:  nil,
 		right: nil,
@@ -21,30 +25,42 @@ func NewBinSearchTree(data ds.MyData) *BinSearchTree {
 }
 
 func (bst *BinSearchTree) Len() int {
+	return bst.root.Len()
+}
+
+func (bst *BSTree) Len() int {
 	if bst == nil {
 		return 0
 	}
 	return 1 + bst.left.Len() + bst.right.Len()
 }
 
-func (bst *BinSearchTree) Minimum() *BinSearchTree {
-	if bst.left == nil {
-		return bst
-	}
-	return bst.left.Minimum()
-}
-func (bst *BinSearchTree) Maximum() *BinSearchTree {
-	if bst.right == nil {
-		return bst
-	}
-	return bst.right.Maximum()
+func (bst *BinSearchTree) Minimum() *BSTree {
+	return bst.root.Minimum()
 }
 
-func (node *BinSearchTree) PrintNode() {
+func (root *BSTree) Minimum() *BSTree {
+	if root.left == nil {
+		return root
+	}
+	return root.left.Minimum()
+}
+
+func (bst *BinSearchTree) Maximum() *BSTree {
+	return bst.root.Maximum()
+}
+func (root *BSTree) Maximum() *BSTree {
+	if root.right == nil {
+		return root
+	}
+	return root.right.Maximum()
+}
+
+func (node *BSTree) PrintNode() {
 	fmt.Print(node.data.ToString())
 }
 
-func (node *BinSearchTree) ToString() string {
+func (node *BSTree) ToString() string {
 	if node == nil {
 		return "nil"
 	}
@@ -52,28 +68,37 @@ func (node *BinSearchTree) ToString() string {
 }
 
 func (bst *BinSearchTree) BstInorderTraversal() {
-	if bst != nil {
-		bst.left.BstInorderTraversal()
-		bst.PrintNode()
+	bst.root.BstInorderTraversal()
+}
+
+func (root *BSTree) BstInorderTraversal() {
+	if root != nil {
+		root.left.BstInorderTraversal()
+		root.PrintNode()
 		fmt.Println()
-		bst.right.BstInorderTraversal()
+		root.right.BstInorderTraversal()
 	}
 }
 
 func (bst *BinSearchTree) BstPreorderTraversal() {
-	if bst != nil {
-		bst.PrintNode()
-		bst.left.BstPreorderTraversal()
-		bst.right.BstPreorderTraversal()
+	bst.root.BstPreorderTraversal()
+}
+
+func (root *BSTree) BstPreorderTraversal() {
+	if root != nil {
+		root.PrintNode()
+		fmt.Println()
+		root.left.BstPreorderTraversal()
+		root.right.BstPreorderTraversal()
 	}
 }
 
 // Search
-// Возвращает строковое представление узла
+// Возвращает номер телефона по имени
 func (bst *BinSearchTree) Search(targetName string) (string, bool) {
-	node, ok := bst.search(targetName)
+	node, ok := bst.root.search(targetName)
 	if ok {
-		return node.ToString(), true
+		return node.data.Phone, true
 	}
 	return "", false
 }
@@ -88,7 +113,7 @@ func (bst *BinSearchTree) Search(targetName string) (string, bool) {
       return search(x.right, k)
 */
 // Приватная вспомогательная функция поиска
-func (node *BinSearchTree) search(targetName string) (*BinSearchTree, bool) {
+func (node *BSTree) search(targetName string) (*BSTree, bool) {
 	if node == nil {
 		return nil, false
 	}
@@ -101,32 +126,38 @@ func (node *BinSearchTree) search(targetName string) (*BinSearchTree, bool) {
 	return node.right.search(targetName)
 }
 
-// func (bst *BinSearchTree) Search(targetName string) (string, bool) {
-/*
-		Node search(x : Node, k : T):
-	   if x == null or k == x.key
-	      return x
-	   if k < x.key
-	      return search(x.left, k)
-	   else
-	      return search(x.right, k)
-*/
-// 	targetNode, ok := bst.head.search(targetName)
-
-// 	return targetNode.ToString(), ok
+// func (node *BinSearchTree) Insert(data ds.MyData) *BinSearchTree {
+// 	if node == nil {
+// 		return NewBinSearchTree(data)
+// 	} else if data.Name < node.data.Name {
+// 		node.left = node.left.Insert(data)
+// 	} else if data.Name > node.data.Name {
+// 		node.right = node.right.Insert(data)
+// 	} else {
+// 		node.data.Phone = data.Phone // Заменяем существующее значение
+// 	}
+// 	return node
 // }
 
-func (node *BinSearchTree) Insert(data ds.MyData) *BinSearchTree {
-	if node == nil {
-		return NewBinSearchTree(data)
-	} else if data.Name < node.data.Name {
-		node.left = node.left.Insert(data)
-	} else if data.Name > node.data.Name {
-		node.right = node.right.Insert(data)
-	} else {
-		node.data.Phone = data.Phone // Заменяем существующее значение
+func (bst *BinSearchTree) Insert(data ds.MyData) {
+	bst.root = bst.root.insert(data)
+}
+
+func (root *BSTree) insert(data ds.MyData) *BSTree {
+	if root == nil {
+		return &BSTree{
+			data: data,
+		}
 	}
-	return node
+
+	if data.Name < root.data.Name {
+		root.left = root.left.insert(data)
+	} else if data.Name > root.data.Name {
+		root.right = root.right.insert(data)
+	} else {
+		root.data.Phone = data.Phone
+	}
+	return root
 }
 
 // Delete удаляет узел по имени.
@@ -153,45 +184,59 @@ Node delete(root : Node, z : T):               // корень поддерев�
   return root
 */
 
-func (root *BinSearchTree) Delete(targetName string) *BinSearchTree {
+func (bst *BinSearchTree) Delete(targetName string) bool {
+	if bst.root == nil {
+		return false
+	}
+	bst.root = bst.root.delete(targetName)
+	return true
+}
+
+func (root *BSTree) delete(targetName string) *BSTree {
 	if root == nil {
 		return nil
 	}
 
 	if targetName < root.data.Name {
-		root.left = root.left.Delete(targetName)
+		root.left = root.left.delete(targetName)
 	} else if targetName > root.data.Name {
-		root.right = root.right.Delete(targetName)
-	} else if root.left != nil && root.right != nil {
-		temp := root.right.Minimum()
-		root.data.Name = root.right.Minimum().data.Name
-		root.data.Phone = root.right.Minimum().data.Phone
-
-		// strcpy(root->name, bst_minimum(root->right)->name);
-		// strcpy(root->phone, bst_minimum(root->right)->phone);
-		root.right = root.right.Delete(temp.data.Name)
+		root.right = root.right.delete(targetName)
 	} else {
-		if root.left != nil {
-			return root.left
-		} else if root.right != nil {
+		// Нашли узел для удаления
+
+		// Случай 1: нет левого потомка
+		if root.left == nil {
 			return root.right
-		} else {
-			return nil
 		}
+
+		// Случай 2: нет правого потомка
+		if root.right == nil {
+			return root.left
+		}
+
+		// Случай 3: оба потомка есть
+		successor := root.right.Minimum()
+		root.data = successor.data // Копируем все данные сразу
+		root.right = root.right.delete(successor.data.Name)
 	}
+
 	return root
 }
 
-func (bst *BinSearchTree) PrintAll(depth int) {
+func (bst *BinSearchTree) PrintAll() {
+	bst.root.printAll(0)
+}
+
+func (bst *BSTree) printAll(depth int) {
 	if bst == nil {
 		return
 	}
 
-	bst.right.PrintAll(depth + 1)
+	bst.right.printAll(depth + 1)
 
 	for i := 0; i < depth; i++ {
 		fmt.Printf("\t")
 	}
 	bst.PrintNode()
-	bst.left.PrintAll(depth + 1)
+	bst.left.printAll(depth + 1)
 }

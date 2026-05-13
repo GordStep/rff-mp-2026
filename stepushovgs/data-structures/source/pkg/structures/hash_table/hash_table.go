@@ -1,9 +1,7 @@
 package hash_table
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	ds "source/pkg/data_struct"
 )
 
@@ -54,6 +52,10 @@ func (ht *HashTable) GetIndex(name string) int {
 	return hash % ht.capacity
 }
 
+func (ht *HashTable) Len() int {
+	return ht.size
+}
+
 // func (ht *HashTable) getIndex(hash int) int {
 // 	return hash % ht.capacity
 // }
@@ -88,7 +90,7 @@ func (h *HashTable) Insert(new ds.MyData) {
 	h.size++
 }
 
-func (h *HashTable) Get(name string) (phone string, status bool) {
+func (h *HashTable) Search(name string) (phone string, status bool) {
 	ind := h.GetIndex(name)
 
 	buck := h.buckets[ind]
@@ -106,10 +108,10 @@ func (h *HashTable) Get(name string) (phone string, status bool) {
 	return "", false
 }
 
-func pressEnterToContinue() {
-	fmt.Print("Нажмите Enter для продолжения...")
-	bufio.NewReader(os.Stdin).ReadBytes('\n')
-}
+// func pressEnterToContinue() {
+// 	fmt.Print("Нажмите Enter для продолжения...")
+// 	bufio.NewReader(os.Stdin).ReadBytes('\n')
+// }
 
 // resize - увеличивает размер таблицы
 func (ht *HashTable) resize() {
@@ -135,7 +137,7 @@ func (ht *HashTable) resize() {
 	ht.capacity = newCapacity
 }
 
-func (ht *HashTable) Remove(name string) bool {
+func (ht *HashTable) Delete(name string) bool {
 	ind := ht.GetIndex(name)
 
 	buck := ht.buckets[ind]
@@ -167,7 +169,7 @@ func (ht *HashTable) Remove(name string) bool {
 }
 
 func (ht *HashTable) Contains(name string) bool {
-	_, ok := ht.Get(name)
+	_, ok := ht.Search(name)
 	return ok
 }
 

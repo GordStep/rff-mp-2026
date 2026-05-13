@@ -6,6 +6,8 @@ import (
 	csvwriter "source/pkg/csv_writer"
 	ds "source/pkg/data_struct"
 	dg "source/pkg/gen_data"
+	bst "source/pkg/structures/bin_search_tree"
+	ht "source/pkg/structures/hash_table"
 	ll "source/pkg/structures/linked_list"
 
 	// csv "source/pkg/csv_ri"
@@ -31,9 +33,9 @@ type TestData struct {
 
 type DataStructure interface {
 	Insert(data ds.MyData)
-	Search(name string) *ds.MyData
+	Search(name string) (string, bool)
 	Delete(name string) bool
-	Size() int
+	Len() int
 }
 
 func uniqueElements(data []ds.MyData) []ds.MyData {
@@ -89,6 +91,7 @@ func GenerateTestData() TestData {
 	}
 }
 
+// Тест вставки массива данных (один раз)
 func testOneInsert(structure DataStructure, data []ds.MyData) float64 {
 	start := time.Now()
 
@@ -147,6 +150,10 @@ func main() {
 	testData := GenerateTestData()
 
 	var head_ll *ll.LinkedList = nil
+	var head_ht *ht.HashTable = nil
+	var head_bst *bst.BinSearchTree = nil
 
 	Test("Связный список", head_ll, testData)
+	Test("Связный список", head_ht, testData)
+	Test("Связный список", head_bst, testData)
 }
