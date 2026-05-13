@@ -30,8 +30,23 @@ import (
 
 func main() {
 	fmt.Println("hello world")
-	hashTable := ht.NewHashTable(8, 0.75)
-	hashTable.Insert(*ds.NewData("User_0", "Phone_0"))
+	head := ht.NewHashTable(8, 0.75)
+
+	for i := 1; i <= 40; i++ {
+		name := fmt.Sprintf("User_%02d", i)
+		phone := fmt.Sprintf("Phone_%02d", i)
+		head.Insert(*ds.NewData(name, phone))
+	}
+
+	head.Print()
+
+	head.Delete("User_05")
+	fmt.Println("Удаляем User_05")
+
+	head.Print()
+
+	fmt.Println(head.Search("User_07"))
+
 	// Чтение всего файла
 
 	// const filePath = "../data/onegin.txt"

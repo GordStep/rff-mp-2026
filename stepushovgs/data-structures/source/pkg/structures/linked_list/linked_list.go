@@ -31,7 +31,11 @@ type LList struct {
 	next *LList
 }
 
-func NewLinkedList(data ds.MyData) *LList {
+func NewLinkedList() *LinkedList {
+	return &LinkedList{}
+}
+
+func newLinkedList(data ds.MyData) *LList {
 	return &LList{
 		data: data,
 		next: nil,
@@ -62,7 +66,7 @@ func (ll *LinkedList) Len() int {
 }
 
 func (ll *LinkedList) Insert(data ds.MyData) {
-	newNode := NewLinkedList(data)
+	newNode := newLinkedList(data)
 
 	if ll.head == nil {
 		ll.head = newNode

@@ -178,7 +178,7 @@ func (elem *elementHT) ToString() string {
 		return "nil"
 	}
 
-	return elem.ToString()
+	return elem.data.ToString()
 }
 
 func (ht *HashTable) Print() {

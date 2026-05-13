@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"math/rand"
 	"os"
 	ds "source/pkg/data_struct"
 	bst "source/pkg/structures/bin_search_tree"
@@ -31,60 +30,21 @@ func isInArr(arr []int, length int, target int) bool {
 func main() {
 	fmt.Println("hello world!")
 
-	var head *bst.BinSearchTree = nil
+	head := bst.NewBinSearchTree()
 
-	arr := make([]int, countNumbers)
-
-	var temp int
-	for i := 0; i < countNumbers; i++ {
-		// Генерируем уникальное случайное число
-		for {
-			temp = rand.Intn(100) // 0 до 99
-			if !isInArr(arr, i, temp) {
-				break
-			}
-		}
-
-		arr[i] = temp
-
-		nameStr := fmt.Sprintf("name_%02d", temp)
-		phoneStr := fmt.Sprintf("phone_%02d", temp)
-
-		data := ds.NewData(nameStr, phoneStr)
-
-		head = head.Insert(*data)
-		fmt.Printf("%d ", arr[i])
+	for i := 1; i <= 20; i++ {
+		name := fmt.Sprintf("User_%02d", i)
+		phone := fmt.Sprintf("Phone_%02d", i)
+		head.Insert(*ds.NewData(name, phone))
 	}
 
-	fmt.Printf("\n\nКоличество узлов: %d\n", head.Len())
-
-	pressEnterToContinue()
-
-	fmt.Println("\ninorder traversal:")
 	head.BstInorderTraversal()
 
-	tarName := "name_44"
+	head.Delete("User_05")
+	fmt.Println("Удаляем User_05")
 
-	fmt.Printf("\nПоиск '%s' перед удалением: ", tarName)
-	if found, ok := head.Search(tarName); ok {
-		fmt.Printf("Найден: %s\n", found)
-	} else {
-		fmt.Printf("НЕ найден!\n")
-	}
-
-	fmt.Printf("\nУдаляем элемент с значением %s:\n", tarName)
-
-	head = head.Delete(tarName)
-
-	fmt.Printf("\nКоличество узлов после удаления: %d\n", head.Len())
-
-	fmt.Printf("Поиск '%s' после удаления: ", tarName)
-	if found, ok := head.Search(tarName); ok {
-		fmt.Printf("ОШИБКА! Все еще существует: %s\n", found)
-	} else {
-		fmt.Printf("Успешно удален\n")
-	}
-
-	fmt.Println("\ninorder traversal after delete:")
 	head.BstInorderTraversal()
+
+	fmt.Println(head.Search("User_07"))
+
 }

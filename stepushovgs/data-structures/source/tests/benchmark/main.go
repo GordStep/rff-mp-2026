@@ -1,4 +1,4 @@
-package benchmark
+package main
 
 import (
 	"fmt"
@@ -67,14 +67,14 @@ func GenerateTestData() TestData {
 	toDelete := make([]ds.MyData, countDeletes)
 
 	countUniq := len(uniqueItems)
-	for i := 0; i < countUniq; i++ {
+	for i := 0; i < countRandomSearch; i++ {
 		// randInd := rand.Intn(countUsers)
 		randInd := rand.Intn(countUniq)
 		existing[i] = uniqueItems[randInd]
 		// fmt.Println(randInd)
 	}
 
-	for i := 0; i < countUniq; i++ {
+	for i := 0; i < countNotExitstSearch; i++ {
 		// randInd := rand.Intn(countUsers)
 		randInd := rand.Intn(10)
 		name := fmt.Sprintf("User_%d", randInd)
@@ -102,7 +102,7 @@ func testOneInsert(structure DataStructure, data []ds.MyData) float64 {
 	return time.Since(start).Seconds()
 }
 
-func testRepInsert(structure DataStructure, data []ds.MyData, nameStruct, mode string) {
+func TestInsert(structure DataStructure, data []ds.MyData, nameStruct, mode string) {
 	BenchRes := make([]csvwriter.BenchmarkResult, 0)
 
 	allTestTime := time.Now()
@@ -141,19 +141,19 @@ func Test(nameStruct string, structure DataStructure, data TestData) {
 
 	// allTestTime := time.Now()
 
-	testRepInsert(structure, data.Items, nameStruct, "Случайный")
-	testRepInsert(structure, data.ItemsSorted, nameStruct, "Отсортированный")
+	TestInsert(structure, data.Items, nameStruct, "Случайный")
+	TestInsert(structure, data.ItemsSorted, nameStruct, "Отсортированный")
 
 }
 
 func main() {
 	testData := GenerateTestData()
 
-	var head_ll *ll.LinkedList = nil
+	head_ll := &ll.LinkedList{}
 	var head_ht *ht.HashTable = nil
 	var head_bst *bst.BinSearchTree = nil
 
 	Test("Связный список", head_ll, testData)
-	Test("Связный список", head_ht, testData)
-	Test("Связный список", head_bst, testData)
+	Test("Хеш таблица", head_ht, testData)
+	Test("Бинарное дерево поиска", head_bst, testData)
 }

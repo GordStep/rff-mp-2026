@@ -16,7 +16,11 @@ type BSTree struct {
 	right *BSTree
 }
 
-func NewBinSearchTree(data ds.MyData) *BSTree {
+func NewBinSearchTree() *BinSearchTree {
+	return &BinSearchTree{}
+}
+
+func newBinSearchTree(data ds.MyData) *BSTree {
 	return &BSTree{
 		data:  data,
 		left:  nil,
