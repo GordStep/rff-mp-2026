@@ -16,11 +16,11 @@ import (
 )
 
 const (
-	countUsers           = 10_000
-	countRepeat          = 10
-	countRandomSearch    = 200
-	countNotExitstSearch = 100
-	countDeletes         = 500
+	countUsers           = 20_000
+	countRepeat          = 20
+	countRandomSearch    = 1000
+	countNotExitstSearch = 500
+	countDeletes         = 1000
 )
 
 type TestData struct {
@@ -56,8 +56,9 @@ func NewBinSearchTree() DataStructure {
 
 func uniqueElements(data []ds.MyData) []ds.MyData {
 	res := make([]ds.MyData, 0, len(data))
-	isUnique := true
+
 	for _, el := range data {
+		isUnique := true
 		for _, resEl := range res {
 			if el == resEl {
 				isUnique = false
@@ -74,6 +75,7 @@ func uniqueElements(data []ds.MyData) []ds.MyData {
 
 func GenerateTestData() TestData {
 	items := dg.RecordsShuffled(countUsers)
+	// fmt.Println("isSorted:", isSorted(items))
 	itemsSort := ds.QSort(items, 0, len(items)-1)
 
 	uniqueItems := uniqueElements(items)
@@ -174,6 +176,14 @@ func testForData(nameStruct, mode string, factory StructureFactory, data_insert,
 		insertTime := testOnesInsert(structure, data_insert)
 		averageTimeInsert += insertTime
 
+		// Отладочная информация для бинарного дерева (проверка на вырождение)
+		if bst, ok := structure.(*bst.BinSearchTree); ok {
+			fmt.Printf(
+				"Высота дерева: %d, элементов: %d\n",
+				bst.Height(), bst.Len(),
+			)
+		}
+
 		BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
 			Structure: nameStruct,
 			Mode:      mode,
@@ -235,8 +245,20 @@ func testForData(nameStruct, mode string, factory StructureFactory, data_insert,
 	csvwriter.AppendRaw(BenchRes)
 }
 
+func isSorted(data []ds.MyData) bool {
+	for i := 0; i < len(data)-1; i++ {
+		if data[i].Name > data[i+1].Name {
+			return false
+		}
+	}
+	return true
+}
+
 func Test(nameStruct string, factory StructureFactory) {
 	data := GenerateTestData()
+
+	// fmt.Println("items", isSorted(data.Items))
+	// fmt.Println("items sort", isSorted(data.ItemsSorted))
 
 	testForData(nameStruct, "Случайный", factory, data.Items, data.Search, data.ToDelete)
 
@@ -253,4 +275,7 @@ func main() {
 	Test("Связный список", NewLinkedList)
 	Test("Хеш таблица", NewHashTable)
 	Test("Бинарное дерево поиска", NewBinSearchTree)
+
+	// fmt.Println("User_0001" < "User_00100")
+	// fmt.Println(isSorted(dg.RecordsShuffled(10000)))
 }

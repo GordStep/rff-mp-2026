@@ -1,10 +1,17 @@
 package data_struct
 
 func QSort(arr []MyData, l, r int) []MyData {
+	result := make([]MyData, len(arr))
+	copy(result, arr)
+	qSort(result, l, r)
+	return result
+}
+
+func qSort(arr []MyData, l, r int) []MyData {
 	if l < r {
 		s := Partition_Hoa(arr, l, r)
-		arr = QSort(arr, l, s)
-		arr = QSort(arr, s+1, r)
+		arr = qSort(arr, l, s)
+		arr = qSort(arr, s+1, r)
 	}
 	return arr
 }

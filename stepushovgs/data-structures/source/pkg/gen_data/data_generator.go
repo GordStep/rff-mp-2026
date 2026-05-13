@@ -29,6 +29,12 @@ func RecordsShuffled(count int) []ds.MyData {
 		data[i].Phone = genRandomPhone()
 	}
 
+	// Перемешиваем (Fisher-Yates shuffle)
+	for i := len(data) - 1; i > 0; i-- {
+		j := rand.Intn(i + 1)
+		data[i], data[j] = data[j], data[i]
+	}
+
 	return data
 }
 

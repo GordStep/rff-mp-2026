@@ -44,6 +44,9 @@ func (bst *BinSearchTree) Minimum() *BSTree {
 }
 
 func (root *BSTree) Minimum() *BSTree {
+	if root == nil {
+		return nil
+	}
 	if root.left == nil {
 		return root
 	}
@@ -54,6 +57,9 @@ func (bst *BinSearchTree) Maximum() *BSTree {
 	return bst.root.Maximum()
 }
 func (root *BSTree) Maximum() *BSTree {
+	if root == nil {
+		return nil
+	}
 	if root.right == nil {
 		return root
 	}
@@ -194,10 +200,39 @@ Node delete(root : Node, z : T):               // корень поддерев�
   return root
 */
 
+func (bst *BinSearchTree) Height() int {
+	if bst.root == nil {
+		return 0
+	}
+	return bst.root.height()
+}
+
+// height возвращает высоту поддерева (для BSTree)
+func (node *BSTree) height() int {
+	if node == nil {
+		return 0
+	}
+
+	leftHeight := node.left.height()
+	rightHeight := node.right.height()
+
+	// Высота = 1 (текущий узел) + максимум из высот поддеревьев
+	if leftHeight > rightHeight {
+		return leftHeight + 1
+	}
+	return rightHeight + 1
+}
+
 func (bst *BinSearchTree) Delete(targetName string) bool {
 	if bst.root == nil {
 		return false
 	}
+
+	_, found := bst.Search(targetName)
+	if !found {
+		return false
+	}
+
 	bst.root = bst.root.delete(targetName)
 	return true
 }
