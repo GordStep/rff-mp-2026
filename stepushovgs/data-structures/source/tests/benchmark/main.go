@@ -17,22 +17,23 @@ import (
 
 const (
 	countUsers           = 10_000
-	countRepeat          = 5
-	countRandomSearch    = 100
-	countNotExitstSearch = 10
-	countDeletes         = 50
+	countRepeat          = 10
+	countRandomSearch    = 200
+	countNotExitstSearch = 100
+	countDeletes         = 500
 )
 
 type TestData struct {
 	Items       []ds.MyData // все записи
 	ItemsSorted []ds.MyData // все записи отсортированные
-	Existing    []ds.MyData // для поиска (существующие)
-	NonExisting []ds.MyData // для поиска (несуществующие)
+	Search      []ds.MyData // для поиска (существующие и несуществующие)
 	ToDelete    []ds.MyData // для удаления
+	UniqueItems []ds.MyData // Уникальные элементы для тестов
 }
 
 type DataStructure interface {
 	Insert(data ds.MyData)
+	InsertAll(data []ds.MyData)
 	Search(name string) (string, bool)
 	Delete(name string) bool
 	Len() int
@@ -97,17 +98,35 @@ func GenerateTestData() TestData {
 		// fmt.Println(randInd)
 	}
 
+	for _, el := range notExisting {
+		existing = append(existing, el)
+	}
+
+	// toDelete = make([]ds.MyData, countDeletes)
+	usedIndices := make(map[int]bool)
+	for i := 0; i < countDeletes; i++ {
+		var randInd int
+		for {
+			randInd = rand.Intn(countUniq)
+			if !usedIndices[randInd] {
+				usedIndices[randInd] = true
+				break
+			}
+		}
+		toDelete[i] = uniqueItems[randInd]
+	}
+
 	return TestData{
 		Items:       items,
 		ItemsSorted: itemsSort,
-		Existing:    existing,
-		NonExisting: notExisting,
+		Search:      existing,
 		ToDelete:    toDelete,
+		UniqueItems: uniqueItems,
 	}
 }
 
 // Тест вставки массива данных (один раз)
-func testOneInsert(structure DataStructure, data []ds.MyData) float64 {
+func testOnesInsert(structure DataStructure, data []ds.MyData) float64 {
 	start := time.Now()
 
 	for _, item := range data {
@@ -117,63 +136,121 @@ func testOneInsert(structure DataStructure, data []ds.MyData) float64 {
 	return time.Since(start).Seconds()
 }
 
-func TestInsert(factory StructureFactory, data []ds.MyData, nameStruct, mode string) {
-	BenchRes := make([]csvwriter.BenchmarkResult, 0)
+// Тест поиска массива данных (один раз)
+func testOnesSearch(structure DataStructure, data []ds.MyData) float64 {
+	start := time.Now()
 
-	allTestTime := time.Now()
-	averageTime := 0.
+	for _, item := range data {
+		structure.Search(item.Name)
+		// p, ok := structure.Search(item.Name)
+		// fmt.Println(p, item.Phone, ok)
+	}
 
-	// Тест Слчайной вставки
+	return time.Since(start).Seconds()
+}
 
-	for i := 0; i < countRepeat; i++ {
-		head := factory()
+// Тест удаления массива данных (один раз)
+func testOnesDelete(structure DataStructure, data []ds.MyData) float64 {
+	start := time.Now()
 
-		resTime := testOneInsert(head, data)
+	for _, item := range data {
+		structure.Delete(item.Name)
+	}
 
-		averageTime += resTime
+	return time.Since(start).Seconds()
+}
+
+func testForData(nameStruct, mode string, factory StructureFactory, data_insert, data_search, data_delete []ds.MyData) {
+	BenchRes := make([]csvwriter.BenchmarkResult, 0, countRepeat*3+3) // Массив строк отчёта
+
+	averageTimeInsert := 0.
+	averageTimeSearch := 0.
+	averageTimeDelete := 0.
+
+	for iteration := 0; iteration < countRepeat; iteration++ {
+
+		structure := factory()
+
+		insertTime := testOnesInsert(structure, data_insert)
+		averageTimeInsert += insertTime
+
 		BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
 			Structure: nameStruct,
 			Mode:      mode,
 			Operation: "Вставка",
-			Time:      resTime,
+			Time:      insertTime,
 		})
-		fmt.Printf("%s | Вставка | %s | Время: %f\n", nameStruct, mode, resTime)
-		// fmt.Println(BenchRes)
+
+		searchTime := testOnesSearch(structure, data_search)
+		averageTimeSearch += searchTime
+
+		BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
+			Structure: nameStruct,
+			Mode:      mode,
+			Operation: "Поиск",
+			Time:      searchTime,
+		})
+
+		deleteTime := testOnesDelete(structure, data_delete)
+		averageTimeDelete += deleteTime
+
+		BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
+			Structure: nameStruct,
+			Mode:      mode,
+			Operation: "Удаление",
+			Time:      deleteTime,
+		})
+		fmt.Printf("%s | Вставка  | %s | Время: %f\n", nameStruct, mode, insertTime)
+		fmt.Printf("%s | Поиск    | %s | Время: %f\n", nameStruct, mode, searchTime)
+		fmt.Printf("%s | Удаление | %s | Время: %.9f\n", nameStruct, mode, deleteTime)
 	}
 
-	averageTime = time.Since(allTestTime).Seconds() / countRepeat
+	averageTimeInsert /= countRepeat
+	averageTimeSearch /= countRepeat
+	averageTimeDelete /= countRepeat
 
 	BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
 		Structure: nameStruct,
 		Mode:      mode,
-		Operation: "Вставка",
-		Time:      averageTime,
+		Operation: "Вставка (среднее)",
+		Time:      averageTimeInsert,
 	})
+	BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
+		Structure: nameStruct,
+		Mode:      mode,
+		Operation: "Поиск (среднее)",
+		Time:      averageTimeSearch,
+	})
+	BenchRes = append(BenchRes, csvwriter.BenchmarkResult{
+		Structure: nameStruct,
+		Mode:      mode,
+		Operation: "Удаление (среднее)",
+		Time:      averageTimeDelete,
+	})
+
+	fmt.Printf("%s | Вставка  | %s | Время (среднее): %f\n", nameStruct, mode, averageTimeInsert)
+	fmt.Printf("%s | Поиск    | %s | Время (среднее): %f\n", nameStruct, mode, averageTimeSearch)
+	fmt.Printf("%s | Удаление | %s | Время (среднее): %f\n", nameStruct, mode, averageTimeDelete)
 
 	csvwriter.AppendRaw(BenchRes)
 }
 
-func Test(nameStruct string, factory StructureFactory, data TestData) {
+func Test(nameStruct string, factory StructureFactory) {
+	data := GenerateTestData()
 
-	// BenchRes := make([]csvwriter.BenchmarkResult, 0)
+	testForData(nameStruct, "Случайный", factory, data.Items, data.Search, data.ToDelete)
 
-	// allTestTime := time.Now()
-	TestInsert(factory, data.Items, nameStruct, "Случайный")
-	TestInsert(factory, data.ItemsSorted, nameStruct, "Отсортированный")
+	testForData(nameStruct, "Отсортированный", factory, data.ItemsSorted, data.Search, data.ToDelete)
 
 }
 
 func main() {
-	testData := GenerateTestData()
-	csvwriter.CreateEmptyCSV("results", "benchmarks.csv")
 
-	// head_ll := &ll.LinkedList{}
-	// head_ht := ht.NewHashTable(256, 0.75)
-	// head_bst := bst.NewBinSearchTree()
+	csvwriter.CreateEmptyCSV("results", "benchmarks.csv")
 
 	fmt.Println("============= Начало тестов =============")
 
-	Test("Связный список", NewLinkedList, testData)
-	Test("Хеш таблица", NewHashTable, testData)
-	Test("Бинарное дерево поиска", NewBinSearchTree, testData)
+	Test("Связный список", NewLinkedList)
+	Test("Хеш таблица", NewHashTable)
+	Test("Бинарное дерево поиска", NewBinSearchTree)
 }

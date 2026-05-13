@@ -80,6 +80,12 @@ func (ll *LinkedList) Insert(data ds.MyData) {
 	current.next = newNode
 }
 
+func (ll *LinkedList) InsertAll(data []ds.MyData) {
+	for _, el := range data {
+		ll.Insert(el)
+	}
+}
+
 func (ll *LinkedList) Search(targetName string) (string, bool) {
 	current := ll.head
 

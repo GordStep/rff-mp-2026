@@ -90,6 +90,12 @@ func (h *HashTable) Insert(new ds.MyData) {
 	h.size++
 }
 
+func (ht *HashTable) InsertAll(data []ds.MyData) {
+	for _, el := range data {
+		ht.Insert(el)
+	}
+}
+
 func (h *HashTable) Search(name string) (phone string, status bool) {
 	ind := h.GetIndex(name)
 

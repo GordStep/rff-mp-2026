@@ -164,6 +164,12 @@ func (root *BSTree) insert(data ds.MyData) *BSTree {
 	return root
 }
 
+func (bst *BinSearchTree) InsertAll(data []ds.MyData) {
+	for _, el := range data {
+		bst.Insert(el)
+	}
+}
+
 // Delete удаляет узел по имени.
 // Возвращает нового потомка для родительского узла.
 
