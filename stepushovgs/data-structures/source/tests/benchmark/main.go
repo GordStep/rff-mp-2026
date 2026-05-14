@@ -142,11 +142,18 @@ func testOnesInsert(structure DataStructure, data []ds.MyData) float64 {
 func testOnesSearch(structure DataStructure, data []ds.MyData) float64 {
 	start := time.Now()
 
+	// flag := true
+
 	for _, item := range data {
 		structure.Search(item.Name)
 		// p, ok := structure.Search(item.Name)
-		// fmt.Println(p, item.Phone, ok)
+
+		// if flag {
+		// 	flag = ((p == item.Phone) == ok)
+		// }
 	}
+
+	// fmt.Println(flag)
 
 	return time.Since(start).Seconds()
 }
