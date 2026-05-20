@@ -32,7 +32,7 @@ class Cell:
         self.isWall  = isWall
         self.isStart = isStart
         self.isExit  = isExit
-        self.valur = value
+        self.__value = value
         pass
 
     @property
@@ -53,6 +53,11 @@ class Cell:
     def getXY(self) -> tuple[int, int]:
         """Возвращает кортеж координат в формате `(x, y)`"""
         return self.__x, self.__y
+    
+    @property
+    def value(self) -> int:
+        """Возвращает вес клетки"""
+        return self.__value
     
     def toStr(self):
         """
@@ -77,7 +82,4 @@ class Cell:
         else:
             return ' '
         
-    @property
-    def value(self) -> int:
-        """Возвращает вес клетки"""
-        return self.value
+    
