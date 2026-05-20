@@ -1,11 +1,38 @@
 class Cell:
+    """
+    Клетка лабиринта
 
-    def __init__(self, x, y, isWall=False, isStart=False, isExit=False):
+    `x, y` - координаты клетки в лабиринте
+
+    `isWall` - Является ли клетка стеной
+
+    `isStart` - Является ли клетка стартом
+    
+    `isExit` - Является ли клетка выходом лабиринта
+    
+    `value` - Вес клетки
+    """
+
+    def __init__(self, x: int, y: int, isWall=False, isStart=False, isExit=False, value=1):
+        """
+        Создание клетки лабиринта
+
+        `x, y` - координаты клетки в лабиринте
+
+        `isWall` - Является ли клетка стеной
+
+        `isStart` - Является ли клетка стартом
+
+        `isExit` - Является ли клетка выходом лабиринта
+
+        `value` - Вес клетки
+        """
         self.__x = x
         self.__y = y
         self.isWall  = isWall
         self.isStart = isStart
         self.isExit  = isExit
+        self.valur = value
         pass
 
     @property
@@ -28,6 +55,19 @@ class Cell:
         return self.__x, self.__y
     
     def toStr(self):
+        """
+        Возвращает строчкое представление клетки
+
+        `#` - Стена
+
+        `S` - Начало лабиринта
+
+        `E` - Конец лабиринта
+
+        ` `(пробел) - свободный проход
+
+        `<int>` - Вес клетки
+        """
         if self.isWall:
             return '#'
         elif self.isStart:
@@ -36,3 +76,8 @@ class Cell:
             return 'E'
         else:
             return ' '
+        
+    @property
+    def value(self) -> int:
+        """Возвращает вес клетки"""
+        return self.value

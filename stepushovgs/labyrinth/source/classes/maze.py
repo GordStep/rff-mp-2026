@@ -1,6 +1,7 @@
 from source.classes.cell import Cell
 
 class Maze:
+    """Лабиринт"""
     def __init__(self, cells, width, height, start, exit):
         self.cells = cells
         self.width = width
@@ -13,6 +14,7 @@ class Maze:
         return self.cells[x][y]
     
     def getNeighbors(self, cell) -> list[Cell]:
+        """Возвращает список соседних проходимых клеток (вверх, вниз, влево, вправо, если в пределах границ и не стена)."""
         neighbors = []
 
         c_x, c_y = cell.getXY()
@@ -32,6 +34,7 @@ class Maze:
         return neighbors
     
     def printer(self):
+        """Выводит в консоль лабиринт (отладочное)"""
         for line in self.cells:
             for c in line:
                 print(c.toStr(), end='')

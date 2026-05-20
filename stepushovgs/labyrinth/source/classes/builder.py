@@ -12,8 +12,7 @@ class MazeBuilder(ABC):
 
 class TextFileMazeBuilder(MazeBuilder):
     def buildFromFile(self, filename: str) -> Maze:
-        
-
+        """Получает лабиринт из текстового файла"""
         with open(filename) as f:
             data = f.read().splitlines()
             x, y = 0, 0
