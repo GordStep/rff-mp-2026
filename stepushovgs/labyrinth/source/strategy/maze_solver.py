@@ -1,7 +1,7 @@
 import time
 
 
-from source.strategy import PathFindingStrategy
+from .strategy import PathFindingStrategy
 from source.observer import Observer, Event
 from source.classes import Cell, Maze
 
