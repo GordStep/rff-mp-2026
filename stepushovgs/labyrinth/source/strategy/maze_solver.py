@@ -1,7 +1,8 @@
 import time
 
 
-from source.strategy.strategy import SearchStats, PathFindingStrategy
+from source.strategy.strategy import PathFindingStrategy
+from source.classes.cell import Cell
 
 class MazeSolver:
     def __init__(self, maze, strategy: PathFindingStrategy):
@@ -22,14 +23,16 @@ class MazeSolver:
         return SearchStats(
             timeMs=finish_time - start_time,
             visitedCells=visited_cells,
-            pathLength=len(path)
+            pathLength=len(path),
+            path=path
         )
 
 
 
 class SearchStats:
     """Общая информация о тесте алгоритма"""
-    def __init__(self, timeMs: float, visitedCells: int, pathLength: int):
+    def __init__(self, timeMs: float, visitedCells: int, pathLength: int, path: list[Cell]):
         self.timeMs = timeMs
         self.visitedCells = visitedCells
         self.pathLength = pathLength
+        self.path = path
