@@ -25,7 +25,6 @@ class TextFileMazeBuilder(MazeBuilder):
 
             for line in data:
                 x = 0
-
                 for c in line.strip():
                     if c == 'S':
                         cells[y][x] = Cell(x, y, isStart=True)
@@ -59,5 +58,5 @@ class TextFileMazeBuilder(MazeBuilder):
                 width=width,
                 height=height,
                 start=start,
-                exit=c_exit
+                exit_cell=c_exit
             )

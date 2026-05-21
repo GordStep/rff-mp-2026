@@ -2,7 +2,9 @@ import time
 
 
 from source.strategy.strategy import PathFindingStrategy
+from source.observer.observer import Observer, Event
 from source.classes.cell import Cell
+from source.classes.maze import Maze
 
 class MazeSolver:
     def __init__(self, maze: Maze, strategy: PathFindingStrategy, observer: Observer):
@@ -23,6 +25,7 @@ class MazeSolver:
 
         self.observer.update(Event(
             event="path_found",
+            maze=self.maze,
             player_position=self.maze.exit,
             path=path
         ))
