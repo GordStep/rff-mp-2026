@@ -1,13 +1,49 @@
-from source.strategy.strategy import PathFindingStrategy
+from collections import deque
+
+
+from source.strategy.strategy import PathFindingStrategy, reconstruct_path
 from source.classes.maze import Maze
 from source.classes.cell import Cell
 
 class BFS(PathFindingStrategy):
-    def findPath(self, maze: Maze):
-        pass
-    
     def name(self):
+        """Возвращает название метода"""
         return "BFS"
+    
+    def findPath(self, maze: Maze) -> tuple[list[Cell], int]:
+        start_cell = maze.start
+        exit_cell = maze.exit
 
-    def __BSF__(self, maze: Maze): 
-        pass
+        # print(f"Старт: {start_cell.getXY()}")
+        # print(f"Выход: {exit_cell.getXY()}")
+        # print(f"Соседи старта: {[n.getXY() for n in maze.getNeighbors(start_cell)]}")
+
+        queue = deque([start_cell])
+
+        parents = {start_cell.getXY(): Cell(-1, -1)}
+        visited = {start_cell.getXY()}
+        count_visited = 1
+
+        while queue:
+            current = queue.popleft()
+
+            if current.getXY() == exit_cell.getXY():
+                return reconstruct_path(
+                    came_from=parents, 
+                    start=start_cell, 
+                    end=current
+                        ), count_visited
+
+            # neigbours = maze.getNeighbors(current)
+            # print(f"для клекти {current.getXY()} соседи: {[neigbour.getXY() for neigbour in neigbours]}")
+
+            for neighbor in maze.getNeighbors(current):
+                neig_xy = neighbor.getXY()
+
+                if neig_xy not in visited:
+                    visited.add(neig_xy)
+                    parents[neig_xy] = current
+                    count_visited += 1
+                    queue.append(neighbor)
+
+        return [], count_visited
