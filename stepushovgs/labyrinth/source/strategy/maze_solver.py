@@ -1,10 +1,10 @@
 import time
 
 
-from source.strategy.strategy import PathFindingStrategy
-from source.observer.observer import Observer, Event
-from source.classes.cell import Cell
-from source.classes.maze import Maze
+from source.strategy import PathFindingStrategy
+from source.observer import Observer, Event
+from source.classes import Cell, Maze
+
 
 class MazeSolver:
     def __init__(self, maze: Maze, strategy: PathFindingStrategy, observer: Observer):

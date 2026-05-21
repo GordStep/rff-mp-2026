@@ -1,9 +1,8 @@
 import os
 
 
-from source.observer.observer import Observer, Event
-from source.classes.cell import Cell
-from source.classes.maze import Maze
+from .observer import Observer, Event
+from source.classes import Cell, Maze
 
 class ConsoleView(Observer):
 

@@ -1,6 +1,5 @@
-from source.strategy.strategy import PathFindingStrategy, reconstruct_path
-from source.classes.maze import Maze
-from source.classes.cell import Cell
+from source.strategy import PathFindingStrategy, reconstruct_path
+from source.classes import Maze, Cell
 
 class DFS(PathFindingStrategy):
     @property

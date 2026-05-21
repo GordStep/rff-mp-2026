@@ -1,8 +1,7 @@
 from abc import ABC, abstractmethod
 
 
-from source.classes.cell import Cell
-from source.classes.maze import Maze
+from source.classes import Cell, Maze
 
 
 class PathFindingStrategy(ABC):

@@ -1,4 +1,4 @@
-from source.classes.cell import Cell
+from .cell import Cell
 
 class Maze:
     """Лабиринт"""
