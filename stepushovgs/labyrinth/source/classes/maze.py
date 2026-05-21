@@ -2,7 +2,7 @@ from source.classes.cell import Cell
 
 class Maze:
     """Лабиринт"""
-    def __init__(self, cells, width, height, start, exit):
+    def __init__(self, cells, width: int, height: int, start: Cell, exit: Cell):
         self.cells = cells
         self.width = width
         self.height = height

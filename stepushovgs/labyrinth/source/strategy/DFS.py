@@ -1,50 +1,47 @@
-from source.strategy.strategy import PathFindingStrategy
+from source.strategy.strategy import PathFindingStrategy, reconstruct_path
 from source.classes.maze import Maze
 from source.classes.cell import Cell
 
 class DFS(PathFindingStrategy):
-    def findPath(self, maze: Maze):
-        pass
-    def name(self):
+    @property
+    def name(self) -> str:
         return "DFS"
-
-    def __dfs__(self, maze: Maze): 
-
-
-
-        pass
-
-
-# public static Cell SearchInDepth(Cell entry, Cell target)
-# {
-#     Dictionary<int, Cell> visited = new Dictionary<int, Cell>();
-#     Stack<Cell> toVisit = new Stack<Cell>();
-#     entry.DistanceLeft = (target.Position - entry.Position).magnitude;
-#     toVisit.Push(entry);
-#     visualise(target, VisualAction.Target);
-#     visualise(entry, VisualAction.ToVisit);
     
-#     while (toVisit.Count > 0)
-#     {
-#         Cell current = toVisit.Pop();
-#         visualise(current, VisualAction.Visiting);
-#         if (current.Equals(target))
-#         {
-#             return current;
-#         }
-#         visited.Add(current.GetHashCode(), current);
-#         List<Cell> neighbours = GetNeighbours(current);
-#         foreach (Cell neighbour in neighbours)
-#         {
-#             if (!visited.ContainsKey(neighbour.GetHashCode()) && !toVisit.Contains(neighbour))
-#             {
-#                 neighbour.DistanceLeft = (target.Position - neighbour.Position).magnitude;
-#                 toVisit.Push(neighbour);
-#                 visualise(neighbour, VisualAction.ToVisit);
-#             }
-#         }
-        
-#         visualise(current, VisualAction.Visited);
-#     }
-#     return null;
-# }
+    def findPath(self, maze: Maze) -> tuple[list[Cell], int]:
+        start_cell = maze.start
+        exit_cell = maze.exit
+
+        print(f"Старт: {start_cell.getXY()}")
+        print(f"Выход: {exit_cell.getXY()}")
+        print(f"Соседи старта: {[n.getXY() for n in maze.getNeighbors(start_cell)]}")
+
+        stack = [start_cell]
+
+        parents = {start_cell.getXY(): Cell(-1, -1)}
+        visited = {start_cell.getXY()}
+        count_visited = 0
+
+        while stack:
+            current = stack.pop()
+
+            if current.getXY() == exit_cell.getXY():
+                return reconstruct_path(
+                    came_from=parents, 
+                    start=start_cell, 
+                    end=current
+                        ), count_visited
+
+            neigbours = maze.getNeighbors(current)
+            print(f"для клекти {current.getXY()} соседи: {[neigbour.getXY() for neigbour in neigbours]}")
+
+            for neighbor in maze.getNeighbors(current):
+                neig_xy = neighbor.getXY()
+
+                if neig_xy not in visited:
+                    visited.add(neig_xy)
+                    parents[neig_xy] = current
+                    count_visited += 1
+                    # new_path = current_path + [neigbour]
+                    stack.append(neighbor)
+
+        return [], count_visited
