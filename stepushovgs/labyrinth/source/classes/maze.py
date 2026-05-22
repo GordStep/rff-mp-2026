@@ -40,3 +40,7 @@ class Maze:
                 print(c.toStr(), end='')
             
             print()
+
+    def info(self):
+        """Основная информация о лабиринте"""
+        print(f'height: {self.height}\nwidth: {self.width}\nstart: {self.start.getXY()}\nexit: {self.exit.getXY()}\ncount cells: {self.height * self.width}')

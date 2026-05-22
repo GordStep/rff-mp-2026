@@ -50,3 +50,6 @@ class SearchStats:
     def show(self):
         """Вывод информации о тесте в консоль"""
         print(f'time: {self.timeMs} ms\nvisited cells: {self.visitedCells}\npath length: {self.pathLength}')
+
+    # def toStr(self) -> str:
+    #     return f'{self.timeMs} {self.visitedCells} {self.pathLength}'
