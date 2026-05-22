@@ -58,7 +58,7 @@ class ConsoleView(Observer):
                 elif c.toStr() in ["S", "E"]:
                     print(c.toStr(), end='')
                 elif c.getXY() in path_xy:
-                    print('*', end='')
+                    print('.', end='')
                 else:
                     print(c.toStr(), end='')
 
