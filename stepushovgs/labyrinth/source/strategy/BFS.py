@@ -5,6 +5,7 @@ from source.strategy import PathFindingStrategy, reconstruct_path
 from source.classes import Maze, Cell
 
 class BFS(PathFindingStrategy):
+    @property
     def name(self):
         """Возвращает название метода"""
         return "BFS"

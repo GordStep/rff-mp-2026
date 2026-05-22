@@ -12,7 +12,7 @@ class MazeSolver:
         self.strategy = strategy
         self.observer = observer
 
-    def strategyName(self):
+    def strategyName(self) -> str:
         return self.strategy.name
 
     def setStrategy(self, strategy: PathFindingStrategy):
@@ -46,3 +46,7 @@ class SearchStats:
         self.visitedCells = visitedCells
         self.pathLength = pathLength
         self.path = path
+
+    def show(self):
+        """Вывод информации о тесте в консоль"""
+        print(f'time: {self.timeMs} ms\nvisited cells: {self.visitedCells}\npath length: {self.pathLength}')

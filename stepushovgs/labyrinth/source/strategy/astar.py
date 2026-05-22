@@ -3,6 +3,10 @@ from source.classes import Maze, Cell
 
 
 class AStar(PathFindingStrategy):
+    @property
+    def name(self) -> str:
+        return "A*"
+    
     def findPath(self, maze: Maze, start: Cell, exit: Cell):
         pass
 
