@@ -31,7 +31,7 @@ class MazeSolver:
         ))
 
         return SearchStats(
-            timeMs=finish_time - start_time,
+            timeMs=(finish_time - start_time) * 1000,
             visitedCells=visited_cells,
             pathLength=len(path),
             path=path

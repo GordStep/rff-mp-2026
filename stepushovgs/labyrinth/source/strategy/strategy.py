@@ -17,14 +17,12 @@ class PathFindingStrategy(ABC):
         """Возвращает название алгоритма"""
         pass
 
-
-
-class CellAlgorithm(Cell):
-    def __init__(self, x: int, y: int, parent: Cell, exitDist: float, isWall=False, isStart=False, isExit=False, value=1):
-        super().__init__(x, y, isWall, isStart, isExit, value)
-        self.parent = parent
-        self.ExitDist = exitDist
-        self.weight = self.value + exitDist
+# class CellAlgorithm(Cell):
+#     def __init__(self, x: int, y: int, parent: Cell, exitDist: float, isWall=False, isStart=False, isExit=False, value=1):
+#         super().__init__(x, y, isWall, isStart, isExit, value)
+#         self.parent = parent
+#         self.ExitDist = exitDist
+#         self.weight = self.value + exitDist
 
 
 def reconstruct_path(came_from: dict, start: Cell, end: Cell) -> list[Cell]:

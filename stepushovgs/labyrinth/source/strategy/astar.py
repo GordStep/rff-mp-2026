@@ -16,7 +16,7 @@ class AStar(PathFindingStrategy):
 
         return abs(x1 - x2) + abs(y1 - y2)
     
-    def findPath(self, maze: Maze):
+    def findPath(self, maze: Maze) -> tuple[list[Cell], int]:
         start_cell = maze.start
         exit_cell = maze.exit
 

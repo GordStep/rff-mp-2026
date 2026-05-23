@@ -60,7 +60,7 @@ class Cell:
         """Возвращает вес клетки"""
         return self.__value
     
-    def toStr(self):
+    def toStr(self) -> str:
         """
         Возвращает строчкое представление клетки
 
